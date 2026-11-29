@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kavárna Mlýnek – Praha Karlín</title>
+<meta name="description" content="Ukázkový web fiktivní kavárny. Demo projekt Ivana Yantolyka.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf7f2;--ink:#2b1d14;--muted:#7a6656;--accent:#b8562c;--leaf:#4f6b3a;--card:#fff;--line:#eadfd3;
+--display:"Fraunces",Georgia,serif;--body:"Work Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body)}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:rgba(251,247,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{font:800 22px var(--display);text-decoration:none}
+.logo span{color:var(--accent)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-weight:500}
+nav ul a{text-decoration:none}
+nav ul a:hover{color:var(--accent)}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:600;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:72px 0 56px}
+.hero h1{font:800 clamp(38px,6vw,64px)/1.05 var(--display);margin:0 0 18px;text-wrap:balance}
+.hero p{font-size:18px;color:var(--muted);max-width:46ch;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.cup{aspect-ratio:1;max-width:100%;border-radius:50%;background:radial-gradient(circle at 50% 50%,#6b3d22 0 34%,#c88c5a 35% 37%,#f1e4d6 38% 52%,#e7d7c5 53% 100%);box-shadow:0 30px 60px rgba(43,29,20,.18);position:relative}
+.cup::after{content:"";position:absolute;inset:44% 42% 40% 44%;border-radius:50%;border:3px solid #f6e9dc;opacity:.7}
+.badge{display:inline-block;background:#efe4d6;color:var(--leaf);font-weight:600;font-size:13px;padding:4px 12px;border-radius:999px;margin-bottom:14px;letter-spacing:.04em;text-transform:uppercase}
+section{padding:64px 0}
+h2{font:800 clamp(28px,4vw,40px) var(--display);margin:0 0 28px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.cat h3{font:600 20px var(--display);margin:0 0 12px;color:var(--accent)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border:0}
+.row b{font-weight:500}
+.row span{font-variant-numeric:tabular-nums;color:var(--muted)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stat{background:var(--ink);color:var(--bg);border-radius:16px;padding:20px;text-align:center}
+.stat strong{display:block;font:800 32px var(--display)}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+table{width:100%;border-collapse:collapse}
+td{padding:6px 0}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+form{display:grid;gap:12px}
+input,select{font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;width:100%}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.ok{color:var(--leaf);font-weight:600;min-height:1.6em;margin:0}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media (max-width:760px){
+ nav ul{display:none}
+ .hero,.about{grid-template-columns:1fr}
+ .cup{max-width:280px;margin:0 auto}
+ .hero{padding-top:40px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+ <a class="logo" href="#">Mlýnek<span>.</span></a>
+ <ul><li><a href="#menu">Menu</a></li><li><a href="#o-nas">O nás</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
+ <a class="btn" href="#rezervace">Rezervovat stůl</a>
+</nav></div></header>
+
+<main>
+<div class="wrap hero">
+ <div>
+  <span class="badge">Výběrová káva · Karlín</span>
+  <h1>Káva pražená za rohem, snídaně celý den</h1>
+  <p>Malá kavárna v Karlíně s vlastní pražírnou. Espresso z etiopských a kolumbijských zrn, domácí pečivo a klidné místo na práci.</p>
+  <div class="cta"><a class="btn" href="#menu">Prohlédnout menu</a><a class="btn ghost" href="#kontakt">Kde nás najdete</a></div>
+ </div>
+ <div class="cup" role="img" aria-label="Šálek cappuccina shora"></div>
+</div>
+
+<section id="menu"><div class="wrap">
+ <h2>Menu</h2>
+ <div class="menu">
+  <div class="cat"><h3>Káva</h3>
+   <div class="row"><b>Espresso</b><span>59 Kč</span></div>
+   <div class="row"><b>Flat white</b><span>85 Kč</span></div>
+   <div class="row"><b>Cappuccino</b><span>79 Kč</span></div>
+   <div class="row"><b>Filtr V60</b><span>95 Kč</span></div>
+  </div>
+  <div class="cat"><h3>Snídaně</h3>
+   <div class="row"><b>Vejce Benedikt</b><span>189 Kč</span></div>
+   <div class="row"><b>Granola s jogurtem</b><span>129 Kč</span></div>
+   <div class="row"><b>Kváskový toast s avokádem</b><span>159 Kč</span></div>
+  </div>
+  <div class="cat"><h3>Sladké</h3>
+   <div class="row"><b>Skořicový šnek</b><span>69 Kč</span></div>
+   <div class="row"><b>Banánový chlebíček</b><span>65 Kč</span></div>
+   <div class="row"><b>Cheesecake</b><span>99 Kč</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="o-nas"><div class="wrap about">
+ <div>
+  <h2>O nás</h2>
+  <p>Kávu pražíme každé úterý v malých dávkách, aby byla vždy čerstvá. Spolupracujeme přímo s farmáři a pečivo nám každé ráno vozí pekárna o dvě ulice dál.</p>
+  <p>Zrnkovou kávu si můžete odnést i domů – umeleme ji podle toho, jak ji připravujete.</p>
+ </div>
+ <div class="stats">
+  <div class="stat"><strong>6</strong>druhů zrn</div>
+  <div class="stat"><strong>32</strong>míst</div>
+  <div class="stat"><strong>7:30</strong>otevíráme</div>
+ </div>
+</div></section>
+
+<section id="kontakt"><div class="wrap">
+ <h2>Kontakt a rezervace</h2>
+ <div class="info">
+  <div class="box">
+   <h3>Otevírací doba</h3>
+   <table>
+    <tr><td>Po – Pá</td><td>7:30 – 19:00</td></tr>
+    <tr><td>So</td><td>9:00 – 18:00</td></tr>
+    <tr><td>Ne</td><td>9:00 – 16:00</td></tr>
+   </table>
+   <p>Ukázková adresa, Praha 8 – Karlín<br>Metro B Křižíkova</p>
+  </div>
+  <div class="box" id="rezervace">
+   <h3>Rezervace stolu</h3>
+   <form id="f">
+    <label for="jmeno">Jméno</label><input id="jmeno" required placeholder="Jan Novák">
+    <label for="datum">Datum</label><input id="datum" type="date" required>
+    <label for="osob">Počet osob</label>
+    <select id="osob"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option></select>
+    <button class="btn" type="submit">Odeslat rezervaci</button>
+    <p class="ok" id="ok" aria-live="polite"></p>
+   </form>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <span>© 2026 Kavárna Mlýnek – fiktivní podnik</span>
+ <span>Ukázkový projekt · web vytvořil <a href="https://zzxnruc.github.io">Ivan Yantolyk</a></span>
+</div></footer>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
+ document.getElementById('ok').textContent='Děkujeme, '+(document.getElementById('jmeno').value||'')+'! (ukázka – rezervace se neodesílá)';});
+</script>
+</body>
+</html>
